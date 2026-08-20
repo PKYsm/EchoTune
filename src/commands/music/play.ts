@@ -11,7 +11,7 @@ export default {
   aliases: ['p'],
   category: 'music',
 
-    async execute(interaction: ChatInputCommandInteraction, client: EchoTuneClient) {
+  async execute(interaction: ChatInputCommandInteraction, client: EchoTuneClient) {
     const query = interaction.options.getString('query', true);
     if (!query) {
       return interaction.reply(ephemeralCV2(error('Please provide a query or URL!')) as any);
@@ -39,7 +39,7 @@ export default {
       client.guildPlayers.set(interaction.guildId!, guildPlayer);
     }
     guildPlayer.textChannelId = interaction.channelId;
-      guildPlayer.isStopped = false;
+    guildPlayer.isStopped = false;
 
     const userConfig = await client.db.userConfig.findUnique({ where: { userId: interaction.user.id } });
     const dbEngine = userConfig?.searchEngine || 'spsearch';
@@ -61,16 +61,28 @@ export default {
     const enginesToTry = [primaryEngine, ...fallbackOrder.filter(e => e !== primaryEngine)];
 
     let res: any = null;
+    
+    // Check if the query is a direct URL (Spotify/YouTube/JioSaavn link)
+    const isUrl = /^https?:\/\//.test(query);
+
     for (const engine of enginesToTry) {
       try {
-        const attempt = await client.music.search(query, { requester: interaction.user, engine });
+        // Agar URL hai, toh direct query pass karo. Warna text query ke aage prefix lagao (e.g. spsearch:Vaaste)
+        const searchQuery = isUrl ? query : `${engine}:${query}`;
+        
+        // 'engine' parameter hata diya hai taaki Wrapper/Library default YouTube search force na kare
+        const attempt = await client.music.search(searchQuery, { requester: interaction.user });
+        
         if (attempt?.tracks?.length) {
           res = attempt;
           break;
         }
-      } catch {
+      } catch (e) {
         continue;
       }
+      
+      // Agar input direct URL tha, toh fallback engines try karne ki zaroorat nahi hai
+      if (isUrl) break;
     }
 
     if (!res || !res.tracks.length) {
@@ -98,4 +110,3 @@ export default {
     }
   }
 };
-
