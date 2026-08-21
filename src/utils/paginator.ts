@@ -1,5 +1,6 @@
 import { ContainerBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageActionRowComponentBuilder } from 'discord.js';
 import emojis from './emojis';
+import { THEME_COLOR } from '../ui/containers';
 
 export function createPaginator(
   items: string[],
@@ -10,6 +11,7 @@ export function createPaginator(
   title: string
 ): ContainerBuilder {
   const container = new ContainerBuilder();
+  container.setAccentColor(THEME_COLOR);
   const totalPages = Math.ceil(items.length / pageSize) || 1;
   const currentPage = Math.max(1, Math.min(page, totalPages));
 

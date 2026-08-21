@@ -12,14 +12,17 @@ import emojis from '../utils/emojis';
 
 // Accent colors give a Components V2 container the colored side-bar look of a
 // classic embed (ContainerBuilder.setAccentColor), without leaving V2.
-export const THEME_COLOR = 0xAD00FF;
+export const THEME_COLOR = 0x9500FF;
 
+// All message types now share the exact same accent color — success, error, premium,
+// and warning no longer get their own colors. The `prefix` emoji (✓/✗) still communicates
+// success/error at a glance, so the color unification doesn't lose that signal.
 const ACCENT_COLORS: Record<string, number> = {
   default: THEME_COLOR,
-  success: 0x57F287,
-  error: 0xF04747,
-  premium: 0xF1C40F,
-  warning: 0xFAA61A,
+  success: THEME_COLOR,
+  error: THEME_COLOR,
+  premium: THEME_COLOR,
+  warning: THEME_COLOR,
 };
 
 export function container(content: string, options?: {

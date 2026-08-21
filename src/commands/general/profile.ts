@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, ChatInputCommandInteraction, ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder } from 'discord.js';
 import { EchoTuneClient } from '../../bot';
-import { cv2 } from '../../ui/containers';
+import { cv2, THEME_COLOR } from '../../ui/containers';
 import emojis from '../../utils/emojis';
 
 
@@ -61,6 +61,7 @@ export default {
     const containers: ContainerBuilder[] = [];
 
     const c1 = new ContainerBuilder();
+    c1.setAccentColor(THEME_COLOR);
     const s1 = new SectionBuilder()
       .setThumbnailAccessory(new ThumbnailBuilder().setURL(targetUser.displayAvatarURL({ size: 4096 })))
       .addTextDisplayComponents(
@@ -72,6 +73,7 @@ export default {
     containers.push(c1);
 
     const c2 = new ContainerBuilder();
+    c2.setAccentColor(THEME_COLOR);
     const bullets = badges.map(b => `> ${b}`).join('\n');
     c2.addTextDisplayComponents(new TextDisplayBuilder().setContent(`## ${emojis.general.premium} Badges Achieved\n${bullets}`));
     containers.push(c2);

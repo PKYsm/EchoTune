@@ -180,7 +180,7 @@ export class EchoTuneClient extends Client {
     }];
 
     this.music = new Kazagumo({
-      defaultSearchEngine: 'youtube_music',
+      defaultSearchEngine: 'spsearch',
       // No plugins registered: this Lavalink node natively resolves spsearch/dzsearch/jssearch/scsearch
       // via its own source plugin, so we pass the raw prefix straight through instead of letting a
       // client-side plugin intercept and re-route everything through YouTube Music.

@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, ChatInputCommandInteraction, ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, MediaGalleryBuilder } from 'discord.js';
 import { EchoTuneClient } from '../../bot';
-import { cv2, container, error } from '../../ui/containers';
+import { cv2, container, error, THEME_COLOR } from '../../ui/containers';
 import emojis from '../../utils/emojis';
 
 export default {
@@ -37,6 +37,7 @@ export default {
     const bannerUrl = fullUser.bannerURL({ size: 4096, extension: 'png' });
 
     const c1 = new ContainerBuilder();
+    c1.setAccentColor(THEME_COLOR);
 
 
 

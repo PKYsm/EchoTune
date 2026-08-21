@@ -1,5 +1,6 @@
 import { ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder, ActionRowBuilder, SeparatorBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
 import { EchoTuneClient } from '../bot';
+import { THEME_COLOR } from './containers';
 import emojis from '../utils/emojis';
 
 
@@ -7,6 +8,7 @@ import { getCustomIdPrefix } from '../commands/premium/bnameplate';
 
 export function buildHelpMenu(category = 'Home', client: EchoTuneClient, userId?: string): ContainerBuilder {
   const container = new ContainerBuilder();
+  container.setAccentColor(THEME_COLOR);
 
   const botAvatarUrl = client.user!.displayAvatarURL({ size: 4096 });
   const commandCount = client.commands.filter(cmd => cmd.category?.toLowerCase() !== 'owner').size;

@@ -18,7 +18,7 @@ import {
 } from 'discord.js';
 import { EchoTuneClient } from '../bot';
 import { inSameVoiceChannel } from '../utils/checks';
-import { error, success, ephemeralCV2, cv2, container } from '../ui/containers';
+import { error, success, ephemeralCV2, cv2, container, THEME_COLOR } from '../ui/containers';
 import { buildHelpMenu } from '../ui/helpMenu';
 import { buildPlayerUI } from '../ui/playerEmbed';
 import chalk from 'chalk';
@@ -673,6 +673,7 @@ export class ComponentHandler {
         const botName = this.client.user?.username || 'Bot';
         const statsUI = new ContainerBuilder()
           .addTextDisplayComponents(new TextDisplayBuilder().setContent(`# ${title}\n\n${content}\n\n-# ${botName} • Made By EchoTune Devs`));
+        statsUI.setAccentColor(THEME_COLOR);
 
         const select = new StringSelectMenuBuilder()
           .setCustomId(`${customPrefix}:stats_select:${callerId}`)

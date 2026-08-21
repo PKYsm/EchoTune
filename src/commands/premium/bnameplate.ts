@@ -11,7 +11,7 @@ import {
   ButtonStyle
 } from 'discord.js';
 import { EchoTuneClient } from '../../bot';
-import { cv2, container, success, error } from '../../ui/containers';
+import { cv2, container, success, error, THEME_COLOR } from '../../ui/containers';
 import emojis from '../../utils/emojis';
 
 export const FONTS: Record<number, { name: string }> = {
@@ -58,6 +58,7 @@ export async function buildNameplateUI(
   guildId?: string
 ) {
   const containerBuilder = new ContainerBuilder();
+  containerBuilder.setAccentColor(THEME_COLOR);
 
   const fontName = FONTS[fontId]?.name || 'Default';
   const effectName = EFFECTS[effectId]?.name || 'Solid';

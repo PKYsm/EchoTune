@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, ChatInputCommandInteraction, ContainerBuilder, TextDisplayBuilder, MediaGalleryBuilder, MediaGalleryItemBuilder, MessageFlags } from 'discord.js';
 import { EchoTuneClient } from '../../bot';
-import { error, cv2 } from '../../ui/containers';
+import { error, cv2, THEME_COLOR } from '../../ui/containers';
 import emojis from '../../utils/emojis';
 
 const gifs = [
@@ -42,6 +42,7 @@ export default {
     const randomGif = gifs[Math.floor(Math.random() * gifs.length)];
     
     const container = new ContainerBuilder()
+      .setAccentColor(THEME_COLOR)
       .addTextDisplayComponents(new TextDisplayBuilder().setContent(`> **<@${author.id}> just slapped <@${target.id}>! Ouch... 💥**`))
       .addMediaGalleryComponents(
         new MediaGalleryBuilder().addItems(

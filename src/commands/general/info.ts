@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, ChatInputCommandInteraction, ActionRowBuilder, ButtonBuilder, ButtonStyle, TextDisplayBuilder, SeparatorBuilder, ContainerBuilder } from 'discord.js';
 import { EchoTuneClient } from '../../bot';
-import { cv2 } from '../../ui/containers';
+import { cv2, THEME_COLOR } from '../../ui/containers';
 import emojis from '../../utils/emojis';
 
 
@@ -33,6 +33,7 @@ export default {
     }
 
     const c = new ContainerBuilder();
+    c.setAccentColor(THEME_COLOR);
 
     c.addTextDisplayComponents(
       new TextDisplayBuilder().setContent(`# ${emojis.general.music} EchoTune\n### *A Premium Experience Made By EchoTune Devs*\n\n> ${emojis.general.settings} **Bot Settings**\n> ${emojis.general.dot} **Prefix:** \`${prefix}\`\n> ${emojis.general.dot} **Command Mode:** \`Hybrid (Slash & Prefix)\`\n\n> ${emojis.general.stats_icon} **Bot Statistics**\n> ${emojis.general.dot} **Servers:** ${servers}\n> ${emojis.general.dot} **Users:** ${users.toLocaleString()}\n\n-# Use \`${prefix}help\` or type \`/\` to explore commands!`)

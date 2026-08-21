@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, ChatInputCommandInteraction, ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
 import { EchoTuneClient } from '../../bot';
-import { cv2 } from '../../ui/containers';
+import { cv2, THEME_COLOR } from '../../ui/containers';
 import emojis from '../../utils/emojis';
 
 export default {
@@ -32,6 +32,7 @@ export default {
     const avatarUrl = targetUser.displayAvatarURL({ size: 4096, extension: 'png' });
 
     const c1 = new ContainerBuilder();
+    c1.setAccentColor(THEME_COLOR);
     const s1 = new SectionBuilder()
       .setThumbnailAccessory(new ThumbnailBuilder().setURL(avatarUrl))
       .addTextDisplayComponents(
